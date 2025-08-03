@@ -21,20 +21,34 @@
             color: #ff4d6d;
             cursor: pointer;
         }
+        #hint {
+            position: absolute;
+            bottom: 20px;
+            font-size: 1.2em;
+            color: #999;
+            animation: blink 1s infinite;
+        }
         img {
             margin-top: 20px;
             width: 200px;
             opacity: 0;
             transition: opacity 1s;
         }
+        @keyframes blink {
+            0%, 50%, 100% { opacity: 1; }
+            25%, 75% { opacity: 0; }
+        }
     </style>
 </head>
 <body>
     <h1 id="message">宝贝，早上好！</h1>
     <img id="rose" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Rose.svg/800px-Rose.svg.png" alt="玫瑰花">
+    <div id="hint">（点击屏幕继续）</div>
+
     <script>
         const message = document.getElementById('message');
         const rose = document.getElementById('rose');
+        const hint = document.getElementById('hint');
         let clicked = false;
 
         message.addEventListener('click', () => {
@@ -42,6 +56,7 @@
                 message.textContent = '我想你了';
                 rose.style.opacity = 1;
                 document.body.style.backgroundColor = '#ffe6eb';
+                hint.style.display = 'none'; // 点击后隐藏提示
                 clicked = true;
             }
         });
