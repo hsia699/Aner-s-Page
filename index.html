@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>早安宝贝</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #fff5f5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Microsoft YaHei', sans-serif;
+            transition: background-color 1s;
+        }
+        h1 {
+            font-size: 3em;
+            color: #ff4d6d;
+            cursor: pointer;
+        }
+        img {
+            margin-top: 20px;
+            width: 200px;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="message">宝贝，早上好！</h1>
+    <img id="rose" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Rose.svg/800px-Rose.svg.png" alt="玫瑰花">
+    <script>
+        const message = document.getElementById('message');
+        const rose = document.getElementById('rose');
+        let clicked = false;
+
+        message.addEventListener('click', () => {
+            if (!clicked) {
+                message.textContent = '我想你了';
+                rose.style.opacity = 1;
+                document.body.style.backgroundColor = '#ffe6eb';
+                clicked = true;
+            }
+        });
+    </script>
+</body>
+</html>
